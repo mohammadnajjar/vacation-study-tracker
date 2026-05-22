@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة الإجازة — Mohammad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --surface: #0f0f1a;
+  --card: #13131f;
+  --card2: #18182a;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.15);
+  --amber-glow: rgba(245,158,11,0.08);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,0.12);
+  --green: #34d399;
+  --green-dim: rgba(52,211,153,0.12);
+  --red: #f87171;
+  --red-dim: rgba(248,113,113,0.12);
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #4a5568;
+  --mono: 'IBM Plex Mono', monospace;
+  --body: 'Tajawal', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ─────────────────────────── */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--amber);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.logo span { color: var(--text3); }
+.header-stats {
+  display: flex;
+  gap: 1rem;
+  margin-inline-start: auto;
+  align-items: center;
+}
+.h-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.h-stat-val {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+.h-stat-lbl {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.overall-bar-wrap {
+  flex: 1;
+  max-width: 220px;
+}
+.overall-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text3);
+  margin-bottom: 5px;
+  font-family: var(--mono);
+}
+.overall-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.overall-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), #fcd34d);
+  border-radius: 2px;
+  transition: width .5s ease;
+}
+
+/* ── LAYOUT ─────────────────────────── */
+.main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── SIDEBAR ─────────────────────────── */
+.sidebar {
+  width: 140px;
+  background: var(--surface);
+  border-inline-start: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: .75rem .5rem;
+  flex-shrink: 0;
+  position: sticky;
+  top: 57px;
+  height: calc(100vh - 57px);
+  overflow-y: auto;
+}
+.sidebar-label {
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: var(--text3);
+  text-align: center;
+  padding: .4rem 0;
+  text-transform: uppercase;
+  font-family: var(--mono);
+}
+.day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .55rem .4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all .15s;
+  color: var(--text2);
+  width: 100%;
+  position: relative;
+}
+.day-btn:hover { background: var(--card); border-color: var(--border); }
+.day-btn.active {
+  background: var(--amber-dim);
+  border-color: rgba(245,158,11,0.3);
+  color: var(--amber);
+}
+.day-btn.done { color: var(--green); }
+.day-btn.done .day-num { color: var(--green); }
+.day-btn .day-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+.day-btn .day-date {
+  font-size: 11px;
+  margin-top: 1px;
+}
+.day-btn .day-pct {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+.day-btn.active .day-pct { color: var(--amber); }
+.done-badge {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  display: none;
+}
+.day-btn.done .done-badge { display: block; }
+
+/* ── CONTENT ─────────────────────────── */
+.content {
+  flex: 1;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.day-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+.day-title span {
+  color: var(--amber);
+  font-family: var(--mono);
+}
+.day-badge {
+  font-size: 11px;
+  font-family: var(--mono);
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--amber-dim);
+  color: var(--amber);
+  border: 1px solid rgba(245,158,11,0.25);
+}
+.day-progress-summary {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-inline-start: auto;
+}
+
+/* ── TRACK CARDS ─────────────────────── */
+.tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.track-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.track-card:hover { border-color: var(--border2); }
+.track-card.full { grid-column: 1 / -1; }
+
+.track-header {
+  padding: .85rem 1rem .7rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  border-bottom: 1px solid var(--border);
+}
+.track-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.icon-blue { background: var(--blue-dim); }
+.icon-green { background: var(--green-dim); }
+.icon-amber { background: var(--amber-dim); }
+
+.track-info { flex: 1; min-width: 0; }
+.track-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.track-sub {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-top: 1px;
+}
+.track-pct {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+}
+.pct-blue { color: var(--blue); }
+.pct-green { color: var(--green); }
+.pct-amber { color: var(--amber); }
+
+.mini-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: .6rem;
+}
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width .4s ease;
+}
+.bar-blue { background: var(--blue); }
+.bar-green { background: var(--green); }
+.bar-amber { background: var(--amber); }
+
+/* ── CHECKLISTS ─────────────────────── */
+.track-body { padding: .75rem 1rem; }
+.checklist { display: flex; flex-direction: column; gap: 4px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .45rem .5rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background .15s;
+  user-select: none;
+}
+.check-item:hover { background: rgba(255,255,255,0.04); }
+.check-item.checked { opacity: .55; }
+.check-box {
+  width: 16px; height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+  font-size: 10px;
+}
+.check-item.checked .check-box {
+  background: var(--green);
+  border-color: var(--green);
+  color: #000;
+}
+.check-label {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+  flex: 1;
+}
+.check-item.checked .check-label {
+  text-decoration: line-through;
+  color: var(--text3);
+}
+.check-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 100px;
+  background: var(--card2);
+  color: var(--text3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── NOTES ──────────────────────────── */
+.notes-area {
+  padding: 0 1rem .85rem;
+}
+.notes-label {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  margin-bottom: .4rem;
+}
+.notes-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 13px;
+  padding: .6rem .75rem;
+  resize: none;
+  min-height: 70px;
+  outline: none;
+  transition: border-color .2s;
+  direction: rtl;
+}
+.notes-input:focus { border-color: rgba(245,158,11,0.35); }
+.notes-input::placeholder { color: var(--text3); }
+
+/* ── STREAK BAR ─────────────────────── */
+.bottom-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: .75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  flex-wrap: wrap;
+}
+.streak-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.streak-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--border2);
+  transition: background .2s;
+}
+.streak-dot.done { background: var(--green); }
+.streak-dot.today { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+.bottom-info {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin-inline-start: auto;
+}
+.info-item { display: flex; gap: 6px; align-items: center; }
+.info-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ── TIMER WIDGET ───────────────────────── */
+.timer-widget {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 1rem;
+  width: 210px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  transition: border-color .3s, width .2s;
+}
+.timer-widget.ringing {
+  border-color: var(--red);
+  animation: ringPulse .5s ease-in-out infinite alternate;
+}
+@keyframes ringPulse {
+  from { box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+  to   { box-shadow: 0 0 28px rgba(248,113,113,.65), 0 8px 32px rgba(0,0,0,.5); }
+}
+.timer-widget.minimized { width: auto; padding: .55rem .85rem; cursor: pointer; }
+.timer-widget.minimized .timer-body { display: none; }
+.timer-widget.minimized .timer-top { margin-bottom: 0; }
+.timer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: .75rem;
+  gap: .5rem;
+}
+.timer-label-txt {
+  font-size: 10px;
+  font-family: var(--mono);
+  letter-spacing: .08em;
+  color: var(--text3);
+  text-transform: uppercase;
+  flex: 1;
+}
+.timer-min-time {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--amber);
+  display: none;
+}
+.minimized .timer-min-time { display: block; }
+.timer-min-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-size: 16px; padding: 0; line-height: 1;
+  flex-shrink: 0;
+}
+.timer-min-btn:hover { color: var(--text); }
+.timer-ring-wrap {
+  position: relative; width: 108px; height: 108px;
+  margin: 0 auto .7rem;
+}
+.timer-ring-wrap svg { transform: rotate(-90deg); width: 108px; height: 108px; }
+.ring-bg { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 7; }
+.ring-fill { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .95s linear, stroke .3s; }
+.timer-display {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.timer-time {
+  font-family: var(--mono); font-size: 21px;
+  font-weight: 500; color: var(--text); letter-spacing: .03em;
+}
+.timer-mode-tag {
+  font-size: 9px; font-family: var(--mono);
+  color: var(--text3); margin-top: 2px; letter-spacing: .06em;
+}
+.timer-presets {
+  display: flex; gap: 5px; margin-bottom: .6rem; width: 100%;
+}
+.preset-btn {
+  flex: 1; font-size: 10px; font-family: var(--mono);
+  padding: 5px 2px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text2); cursor: pointer; transition: all .15s;
+  text-align: center; line-height: 1.4;
+}
+.preset-btn:hover { border-color: var(--border2); color: var(--text); }
+.preset-btn.sel { border-color: var(--amber); color: var(--amber); background: var(--amber-dim); }
+.timer-custom {
+  display: flex; align-items: center;
+  gap: 5px; width: 100%; margin-bottom: .6rem;
+}
+.timer-custom input {
+  flex: 1; background: var(--card);
+  border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); font-family: var(--mono); font-size: 12px;
+  padding: 4px 7px; outline: none; min-width: 0;
+}
+.timer-custom input:focus { border-color: rgba(245,158,11,.4); }
+.timer-custom label { font-size: 10px; color: var(--text3); font-family: var(--mono); white-space: nowrap; }
+.timer-controls { display: flex; gap: 5px; width: 100%; }
+.ctrl-btn {
+  flex: 1; padding: 6px 0; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text); font-size: 14px; cursor: pointer;
+  transition: all .15s;
+}
+.ctrl-btn:hover { border-color: var(--border2); background: var(--card2); }
+.ctrl-btn.play { border-color: rgba(52,211,153,.4); color: var(--green); }
+.ctrl-btn.play:hover { background: var(--green-dim); }
+.ctrl-btn.stop { border-color: rgba(248,113,113,.3); color: var(--red); }
+.ctrl-btn.stop:hover { background: var(--red-dim); }
+.done-toast {
+  position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+  background: var(--red); color: #fff;
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  padding: .6rem 1.5rem; border-radius: 100px;
+  z-index: 9990; pointer-events: none;
+  animation: toastIn .3s ease;
+  white-space: nowrap;
+}
+@keyframes toastIn { from { opacity:0; top: 60px; } to { opacity:1; top:70px; } }
+
+/* ── RESPONSIVE ─────────────────────── */
+@media(max-width:640px) {
+  .tracks { grid-template-columns: 1fr; }
+  .track-card.full { grid-column: 1; }
+  .sidebar { width: 100px; }
+  .header-stats .h-stat:nth-child(3) { display: none; }
+  .overall-bar-wrap { display: none; }
+}
+
+/* ── SCAN LINE EFFECT ───────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── SECTION DIVIDER ────────────────── */
+.section-divider {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .25rem 0;
+}
+.section-divider::before, .section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <span>// </span>VACATION_TRACKER<span>.exe</span>
+  </div>
+  <div class="overall-bar-wrap">
+    <div class="overall-bar-top">
+      <span>OVERALL</span>
+      <span id="overallPct">0%</span>
+    </div>
+    <div class="overall-bar">
+      <div class="overall-bar-fill" id="overallFill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="h-stat">
+      <div class="h-stat-val" id="hK8s">0/22</div>
+      <div class="h-stat-lbl">K8s Sections</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-val" id="hDe">0/20</div>
+      <div class="h-stat-lbl">DE Lektionen</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-val" id="hDays">0/10</div>
+      <div class="h-stat-lbl">أيام منتهية</div>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-label">الأيام</div>
+    <div id="sidebarDays"></div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="content" id="content">
+    <!-- rendered by JS -->
+  </div>
+
+</div>
+
+<!-- BOTTOM -->
+<div class="bottom-bar">
+  <span>التقدم العام</span>
+  <div class="streak-dots" id="streakDots"></div>
+  <div class="bottom-info">
+    <div class="info-item"><div class="info-dot" style="background:var(--green)"></div>يوم مكتمل</div>
+    <div class="info-item"><div class="info-dot" style="background:var(--amber)"></div>اليوم الحالي</div>
+    <div class="info-item"><div class="info-dot" style="background:var(--border2)"></div>قادم</div>
+    <span id="savedNote" style="color:var(--amber);display:none">✓ محفوظ</span>
+  </div>
+</div>
+
+<!-- TIMER WIDGET -->
+<div class="timer-widget" id="timerWidget">
+  <div class="timer-top">
+    <span class="timer-label-txt" id="timerLabelTxt">⏱ منبه</span>
+    <span class="timer-min-time" id="timerMinTime">00:00</span>
+    <button class="timer-min-btn" id="timerMinBtn" title="تصغير">—</button>
+  </div>
+  <div class="timer-body" id="timerBody">
+    <div class="timer-ring-wrap">
+      <svg viewBox="0 0 108 108">
+        <circle class="ring-bg" cx="54" cy="54" r="46"/>
+        <circle class="ring-fill" id="ringFill" cx="54" cy="54" r="46"
+          stroke="#f59e0b"
+          stroke-dasharray="289"
+          stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-display">
+        <div class="timer-time" id="timerTime">00:00</div>
+        <div class="timer-mode-tag" id="timerModeTag">اختر وقت</div>
+      </div>
+    </div>
+
+    <div class="timer-presets">
+      <button class="preset-btn" data-min="150" onclick="setPreset(this,150,'☸️ K8s')">☸️<br>2.5h</button>
+      <button class="preset-btn" data-min="120" onclick="setPreset(this,120,'🇩🇪 DE')">🇩🇪<br>2h</button>
+      <button class="preset-btn" data-min="180" onclick="setPreset(this,180,'⚡ مشاريع')">⚡<br>3h</button>
+      <button class="preset-btn" data-min="25"  onclick="setPreset(this,25,'🍅 Focus')">🍅<br>25m</button>
+    </div>
+
+    <div class="timer-custom">
+      <input type="number" id="customMin" min="1" max="480" placeholder="دقيقة" style="direction:ltr">
+      <label for="customMin">دقيقة</label>
+      <button class="preset-btn" style="flex:none;padding:5px 8px" onclick="setCustom()">←</button>
+    </div>
+
+    <div class="timer-controls">
+      <button class="ctrl-btn play" id="playBtn" onclick="timerToggle()">▶</button>
+      <button class="ctrl-btn"      id="pauseSkipBtn" onclick="timerSkip10()" title="+10 دقيقة">+10</button>
+      <button class="ctrl-btn stop" onclick="timerReset()">■</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────
+   DATA
+────────────────────────────────────────── */
+const DAYS = [
+  {
+    date: "23/5", day: "الجمعة",
+    k8s: [
+      { id:"s1", label:"Section 1 — Introduction & Environment Setup", tag:"6 lectures • 1h11m" },
+      { id:"s2", label:"Section 2 — Docker Fundamentals for Laravel", tag:"7 lectures • 1h20m" },
+    ],
+    de: [
+      { id:"d1", label:"Lektion 1 — Begrüßung & Alphabet", tag:"2h" },
+      { id:"d2", label:"Lektion 2 — Zahlen & Farben", tag:"2h" },
+    ],
+    proj: "إعداد بيئة العمل الكاملة — Docker local + Kubernetes Minikube running"
+  },
+  {
+    date: "24/5", day: "السبت",
+    k8s: [
+      { id:"s3", label:"Section 3 — GitOps Fundamentals & Project Structure", tag:"5 lectures • 52m" },
+      { id:"s4", label:"Section 4 — Deploying Laravel to Kubernetes (local)", tag:"7 lectures • 54m" },
+    ],
+    de: [
+      { id:"d3", label:"Lektion 3 — Familie & Personen", tag:"2h" },
+      { id:"d4", label:"Lektion 4 — Wohnen & Zimmer", tag:"2h" },
+    ],
+    proj: "تعديلات UI على SaaS — إصلاح responsive المشكلات"
+  },
+  {
+    date: "25/5", day: "الأحد",
+    k8s: [
+      { id:"s5", label:"Section 5 — Kubernetes Services & Networking", tag:"5 lectures • 1h" },
+      { id:"s6", label:"Section 6 — Laravel with Nginx & PHP-FPM", tag:"7 lectures • 1h3m" },
+    ],
+    de: [
+      { id:"d5", label:"Lektion 5 — Essen & Trinken", tag:"2h" },
+      { id:"d6", label:"Lektion 6 — Einkaufen & Preise", tag:"2h" },
+    ],
+    proj: "SaaS — بناء API endpoints جديدة + توثيق"
+  },
+  {
+    date: "26/5", day: "الاثنين",
+    k8s: [
+      { id:"s7", label:"Section 7 — MySQL StatefulSets & Persistent Storage", tag:"~1h" },
+      { id:"s8", label:"Section 8 — ConfigMaps, Volumes & Environment Config", tag:"~45m" },
+      { id:"s9", label:"Section 9 — Queue Workers & Job Management in K8s", tag:"~45m" },
+    ],
+    de: [
+      { id:"d7", label:"Lektion 7 — Arbeit & Berufe", tag:"2h" },
+      { id:"d8", label:"Lektion 8 — Tagesablauf & Uhrzeit", tag:"2h" },
+    ],
+    proj: "Unlimited POS — bug fixes قائمة الـ issues"
+  },
+  {
+    date: "27/5", day: "الثلاثاء",
+    k8s: [
+      { id:"s10", label:"Section 10 — Redis StatefulSet & Caching Layer", tag:"~45m" },
+      { id:"s11", label:"Section 11 — Kubernetes Secrets & Sensitive Config", tag:"~45m" },
+      { id:"s12", label:"Section 12 — RBAC & Sealed Secrets", tag:"~1h" },
+    ],
+    de: [
+      { id:"d9", label:"Lektion 9 — Gesundheit & Körper", tag:"2h" },
+      { id:"d10", label:"Lektion 10 — Verkehr & Reisen", tag:"2h" },
+    ],
+    proj: "Unlimited POS — إضافة features مطلوبة من العملاء"
+  },
+  {
+    date: "28/5", day: "الأربعاء",
+    k8s: [
+      { id:"s13", label:"Section 13 — AWS VPC, Subnets, NAT & Security Groups", tag:"~1h15m" },
+      { id:"s14", label:"Section 14 — EKS Cluster Setup & Worker Nodes", tag:"~1h15m" },
+    ],
+    de: [
+      { id:"d11", label:"Lektion 11 — Wetter & Jahreszeiten", tag:"2h" },
+      { id:"d12", label:"Lektion 12 — Freizeit & Hobbys", tag:"2h" },
+    ],
+    proj: "TableTrack — بناء module إدارة الطاولات الجديد"
+  },
+  {
+    date: "29/5", day: "الخميس",
+    k8s: [
+      { id:"s15", label:"Section 15 — AWS ECR — Container Registry Setup", tag:"~1h" },
+      { id:"s16", label:"Section 16 — Deploying Laravel to EKS (Production)", tag:"~1h30m" },
+    ],
+    de: [
+      { id:"d13", label:"Lektion 13 — Kommunikation & Medien", tag:"2h" },
+      { id:"d14", label:"Lektion 14 — Stadtleben & Orientierung", tag:"2h" },
+    ],
+    proj: "TableTrack — testing + QA على النظام الجديد"
+  },
+  {
+    date: "30/5", day: "الجمعة",
+    k8s: [
+      { id:"s17", label:"Section 17 — ArgoCD Setup & Application Management", tag:"~1h15m" },
+      { id:"s18", label:"Section 18 — GitOps Full Pipeline with Kustomize Overlays", tag:"~1h15m" },
+    ],
+    de: [
+      { id:"d15", label:"Lektion 15 — Kultur & Geschichte", tag:"2h" },
+      { id:"d16", label:"Lektion 16 — Natur & Umwelt", tag:"2h" },
+    ],
+    proj: "Client project — تسليم المرحلة الأولى + مراجعة"
+  },
+  {
+    date: "31/5", day: "السبت",
+    k8s: [
+      { id:"s19", label:"Section 19 — GitHub Actions CI/CD Pipeline", tag:"~1h15m" },
+      { id:"s20", label:"Section 20 — Auto-Rollout & Deployment Strategies", tag:"~1h15m" },
+    ],
+    de: [
+      { id:"d17", label:"Lektion 17 — Bildung & Studium", tag:"2h" },
+      { id:"d18", label:"Lektion 18 — Zukunftspläne & Wünsche", tag:"2h" },
+    ],
+    proj: "Client project — مراجعة نهائية + تعديلات feedback"
+  },
+  {
+    date: "1/6", day: "الأحد",
+    k8s: [
+      { id:"s21", label:"Section 21 — Prometheus & Grafana Monitoring", tag:"~1h30m" },
+      { id:"s22", label:"Section 22 — Production Troubleshooting & Wrap-up", tag:"~1h" },
+    ],
+    de: [
+      { id:"d19", label:"Lektion 19 — Arbeit in Deutschland", tag:"2h" },
+      { id:"d20", label:"Lektion 20 — Prüfungsvorbereitung A1", tag:"2h" },
+    ],
+    proj: "مراجعة شاملة لكل المشاريع + deploy نهائي لـ K8s cluster حقيقي 🚀"
+  }
+];
+
+/* ─────────────────────────────────────────
+   STATE
+────────────────────────────────────────── */
+const STORE_KEY = 'vacation_tracker_v2';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : { checked: {}, notes: {}, activeDay: 0 };
+  } catch(e) { return { checked: {}, notes: {}, activeDay: 0 }; }
+}
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  const note = document.getElementById('savedNote');
+  if(note) { note.style.display = 'inline'; clearTimeout(note._t); note._t = setTimeout(()=>note.style.display='none', 1500); }
+}
+
+let state = loadState();
+let activeDay = state.activeDay || 0;
+
+/* ─────────────────────────────────────────
+   CALCULATIONS
+────────────────────────────────────────── */
+function getDayItems(dayIdx) {
+  const d = DAYS[dayIdx];
+  return [...d.k8s.map(i=>i.id), ...d.de.map(i=>i.id)];
+}
+
+function getDayPct(dayIdx) {
+  const items = getDayItems(dayIdx);
+  if(!items.length) return 0;
+  const done = items.filter(id => state.checked[id]).length;
+  return Math.round((done / items.length) * 100);
+}
+
+function isDayComplete(dayIdx) { return getDayPct(dayIdx) === 100; }
+
+function getTotalK8s() {
+  let done=0, total=0;
+  DAYS.forEach(d => { total += d.k8s.length; done += d.k8s.filter(i=>state.checked[i.id]).length; });
+  return {done, total};
+}
+
+function getTotalDe() {
+  let done=0, total=0;
+  DAYS.forEach(d => { total += d.de.length; done += d.de.filter(i=>state.checked[i.id]).length; });
+  return {done, total};
+}
+
+function getDayK8sPct(dayIdx) {
+  const d = DAYS[dayIdx].k8s;
+  if(!d.length) return 0;
+  return Math.round(d.filter(i=>state.checked[i.id]).length/d.length*100);
+}
+function getDayDePct(dayIdx) {
+  const d = DAYS[dayIdx].de;
+  if(!d.length) return 0;
+  return Math.round(d.filter(i=>state.checked[i.id]).length/d.length*100);
+}
+
+/* ─────────────────────────────────────────
+   RENDER
+────────────────────────────────────────── */
+function renderSidebar() {
+  const el = document.getElementById('sidebarDays');
+  el.innerHTML = DAYS.map((d,i) => {
+    const pct = getDayPct(i);
+    const done = isDayComplete(i);
+    const cls = (i===activeDay?'active ':'') + (done?'done':'');
+    return `<button class="day-btn ${cls}" onclick="setDay(${i})">
+      <div class="done-badge"></div>
+      <div class="day-num">يوم ${i+1}</div>
+      <div class="day-date">${d.date}</div>
+      <div class="day-pct">${pct}%</div>
+    </button>`;
+  }).join('');
+}
+
+function renderContent() {
+  const d = DAYS[activeDay];
+  const dayPct = getDayPct(activeDay);
+  const k8sPct = getDayK8sPct(activeDay);
+  const dePct = getDayDePct(activeDay);
+  const notes = state.notes[activeDay] || '';
+
+  document.getElementById('content').innerHTML = `
+    <div class="day-header">
+      <div class="day-title"><span>${d.date}</span> — ${d.day}</div>
+      <div class="day-badge">يوم ${activeDay+1} / 10</div>
+      <div class="day-progress-summary">${dayPct}% منجز</div>
+    </div>
+
+    <div class="tracks">
+
+      <!-- K8s -->
+      <div class="track-card">
+        <div class="track-header">
+          <div class="track-icon icon-blue">☸️</div>
+          <div class="track-info">
+            <div class="track-title">Kubernetes Course</div>
+            <div class="track-sub">08:00 – 10:30</div>
+            <div class="mini-bar"><div class="mini-bar-fill bar-blue" style="width:${k8sPct}%"></div></div>
+          </div>
+          <div class="track-pct pct-blue">${k8sPct}%</div>
+        </div>
+        <div class="track-body">
+          <div class="checklist">
+            ${d.k8s.map(item => `
+              <div class="check-item ${state.checked[item.id]?'checked':''}" onclick="toggle('${item.id}')">
+                <div class="check-box">${state.checked[item.id]?'✓':''}</div>
+                <div class="check-label">${item.label}</div>
+                <div class="check-tag">${item.tag}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- German -->
+      <div class="track-card">
+        <div class="track-header">
+          <div class="track-icon icon-green">🇩🇪</div>
+          <div class="track-info">
+            <div class="track-title">Deutsch A1</div>
+            <div class="track-sub">10:30 – 13:00</div>
+            <div class="mini-bar"><div class="mini-bar-fill bar-green" style="width:${dePct}%"></div></div>
+          </div>
+          <div class="track-pct pct-green">${dePct}%</div>
+        </div>
+        <div class="track-body">
+          <div class="checklist">
+            ${d.de.map(item => `
+              <div class="check-item ${state.checked[item.id]?'checked':''}" onclick="toggle('${item.id}')">
+                <div class="check-box">${state.checked[item.id]?'✓':''}</div>
+                <div class="check-label">${item.label}</div>
+                <div class="check-tag">${item.tag}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="track-card full">
+        <div class="track-header">
+          <div class="track-icon icon-amber">⚡</div>
+          <div class="track-info">
+            <div class="track-title">مشاريعك</div>
+            <div class="track-sub">18:00 – 21:00 — 3 ساعات</div>
+          </div>
+          <div style="font-size:11px;font-family:var(--mono);color:var(--text3)">free block</div>
+        </div>
+        <div class="track-body" style="padding-bottom:.25rem">
+          <div class="section-divider">هدف اليوم</div>
+          <p style="font-size:13px;color:var(--text2);padding:.4rem .25rem;line-height:1.6">${d.proj}</p>
+        </div>
+        <div class="notes-area">
+          <div class="notes-label">ملاحظاتك</div>
+          <textarea class="notes-input" id="notesField" placeholder="اكتب هون شو اشتغلت اليوم، مشاكل واجهتك، أفكار..." rows="3">${notes}</textarea>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById('notesField').addEventListener('input', e => {
+    state.notes[activeDay] = e.target.value;
+    saveState();
+  });
+}
+
+function renderStreak() {
+  document.getElementById('streakDots').innerHTML = DAYS.map((d,i) => {
+    const done = isDayComplete(i);
+    const isToday = i === activeDay;
+    const cls = done ? 'done' : (isToday ? 'today' : '');
+    return `<div class="streak-dot ${cls}" title="${d.date}"></div>`;
+  }).join('');
+}
+
+function renderHeader() {
+  const k8s = getTotalK8s();
+  const de = getTotalDe();
+  const daysDone = DAYS.filter((_,i)=>isDayComplete(i)).length;
+  const total = k8s.total + de.total;
+  const done = k8s.done + de.done;
+  const pct = total ? Math.round(done/total*100) : 0;
+
+  document.getElementById('hK8s').textContent = `${k8s.done}/${k8s.total}`;
+  document.getElementById('hDe').textContent = `${de.done}/${de.total}`;
+  document.getElementById('hDays').textContent = `${daysDone}/10`;
+  document.getElementById('overallPct').textContent = pct + '%';
+  document.getElementById('overallFill').style.width = pct + '%';
+}
+
+function render() {
+  renderSidebar();
+  renderContent();
+  renderStreak();
+  renderHeader();
+}
+
+/* ─────────────────────────────────────────
+   ACTIONS
+────────────────────────────────────────── */
+function toggle(id) {
+  state.checked[id] = !state.checked[id];
+  saveState();
+  render();
+}
+
+function setDay(i) {
+  activeDay = i;
+  state.activeDay = i;
+  saveState();
+  render();
+  document.getElementById('content').scrollTop = 0;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ─────────────────────────────────────────
+   TIMER
+────────────────────────────────────────── */
+const CIRC = 2 * Math.PI * 46;   // ≈ 289
+let tTotal = 0, tRemain = 0, tRunning = false, tInterval = null;
+let tMode = 'اختر وقت';
+let tMinimized = false;
+
+const ringFill    = document.getElementById('ringFill');
+const timerTime   = document.getElementById('timerTime');
+const timerTag    = document.getElementById('timerModeTag');
+const timerMinTm  = document.getElementById('timerMinTime');
+const timerWidget = document.getElementById('timerWidget');
+const playBtn     = document.getElementById('playBtn');
+
+ringFill.style.strokeDasharray  = CIRC;
+ringFill.style.strokeDashoffset = 0;
+
+function fmt(sec) {
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = sec % 60;
+  if(h > 0) return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function updateRing() {
+  const pct = tTotal > 0 ? tRemain / tTotal : 1;
+  const offset = CIRC * (1 - pct);
+  ringFill.style.strokeDashoffset = offset;
+  const hue = pct > .3 ? '#f59e0b' : '#f87171';
+  ringFill.style.stroke = hue;
+  timerTime.textContent  = fmt(tRemain);
+  timerMinTm.textContent = fmt(tRemain);
+  timerTag.textContent   = tMode;
+}
+
+function setPreset(btn, min, label) {
+  timerReset(false);
+  document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  tTotal = min * 60; tRemain = tTotal; tMode = label;
+  updateRing();
+}
+
+function setCustom() {
+  const val = parseInt(document.getElementById('customMin').value);
+  if(!val || val < 1) return;
+  document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('sel'));
+  timerReset(false);
+  tTotal = val * 60; tRemain = tTotal;
+  tMode = `⏱ ${val} دقيقة`;
+  updateRing();
+}
+
+function timerToggle() {
+  if(!tTotal) return;
+  if(tRunning) {
+    clearInterval(tInterval); tRunning = false;
+    playBtn.textContent = '▶';
+  } else {
+    if(tRemain <= 0) { tRemain = tTotal; }
+    tRunning = true; playBtn.textContent = '⏸';
+    tInterval = setInterval(() => {
+      tRemain--;
+      updateRing();
+      if(tRemain <= 0) { clearInterval(tInterval); tRunning = false; playBtn.textContent = '▶'; ringDone(); }
+    }, 1000);
+  }
+}
+
+function timerSkip10() {
+  tRemain = Math.max(0, tRemain - 600);
+  updateRing();
+}
+
+function timerReset(full=true) {
+  clearInterval(tInterval); tRunning = false; playBtn.textContent = '▶';
+  timerWidget.classList.remove('ringing');
+  if(full) { tTotal = 0; tRemain = 0; tMode = 'اختر وقت'; document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('sel')); }
+  else { tRemain = tTotal; }
+  updateRing();
+}
+
+function ringDone() {
+  playAlarm();
+  timerWidget.classList.add('ringing');
+  showToast('⏰ انتهى الوقت! ' + tMode);
+  if(Notification.permission === 'granted') {
+    new Notification('⏰ انتهى الوقت!', { body: tMode + ' — خذ راحة أو ابدأ الجلسة التالية', icon: '' });
+  }
+  setTimeout(() => timerWidget.classList.remove('ringing'), 8000);
+}
+
+function showToast(msg) {
+  const el = document.createElement('div');
+  el.className = 'done-toast'; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+function playAlarm() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const seq = [
+      {f:880, t:0,    dur:.18},
+      {f:880, t:.25,  dur:.18},
+      {f:1046,t:.5,   dur:.25},
+      {f:880, t:.85,  dur:.18},
+      {f:880, t:1.1,  dur:.18},
+      {f:1175,t:1.35, dur:.4},
+    ];
+    seq.forEach(({f,t,dur}) => {
+      const osc  = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = f; osc.type = 'sine';
+      gain.gain.setValueAtTime(0, ctx.currentTime + t);
+      gain.gain.linearRampToValueAtTime(.45, ctx.currentTime + t + .02);
+      gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + dur);
+      osc.start(ctx.currentTime + t);
+      osc.stop(ctx.currentTime + t + dur + .05);
+    });
+  } catch(e) {}
+}
+
+/* minimize / expand */
+document.getElementById('timerMinBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  tMinimized = !tMinimized;
+  timerWidget.classList.toggle('minimized', tMinimized);
+  document.getElementById('timerMinBtn').textContent = tMinimized ? '＋' : '—';
+});
+timerWidget.addEventListener('click', () => {
+  if(tMinimized) {
+    tMinimized = false;
+    timerWidget.classList.remove('minimized');
+    document.getElementById('timerMinBtn').textContent = '—';
+  }
+});
+
+/* ask notification permission on first interaction */
+document.addEventListener('click', () => {
+  if(Notification.permission === 'default') Notification.requestPermission();
+}, { once: true });
+
+updateRing();
+
+/* ─────────────────────────────────────────
+   INIT
+────────────────────────────────────────── */
+render();
+</script>
+</body>
+</html>
